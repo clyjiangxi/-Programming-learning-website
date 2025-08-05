@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R 常用功能示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">R 常用功能</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用功能示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- print() / cat() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">print() / cat()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将对象打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">print("Hello, R!")
+x <- 10
+cat("The value of x is:", x, "\n")</code></pre>
+            </section>
+
+            <!-- length() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">length()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回对象的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">my_vector <- c(1, 2, 3, 4, 5)
+print(length(my_vector))
+
+my_list <- list("a", "b", "c")
+print(length(my_list))</code></pre>
+            </section>
+
+            <!-- c() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">c()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于创建向量。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">my_vector <- c(1, 2, 3, 4, 5)
+print(my_vector)</code></pre>
+            </section>
+
+            <!-- data.frame() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">data.frame()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建数据框。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">df <- data.frame(
+  Name = c("Alice", "Bob"),
+  Age = c(25, 30)
+)
+print(df)</code></pre>
+            </section>
+
+            <!-- matrix() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">matrix()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建矩阵。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">my_matrix <- matrix(1:9, nrow = 3, byrow = TRUE)
+print(my_matrix)</code></pre>
+            </section>
+
+            <!-- list() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">list()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建列表。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">my_list <- list("name" = "Alice", "age" = 30, "numbers" = c(1, 2, 3))
+print(my_list)</code></pre>
+            </section>
+
+            <!-- factor() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">factor()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建因子（用于分类数据）。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">gender <- factor(c("male", "female", "male", "female"))
+print(gender)</code></pre>
+            </section>
+
+            <!-- apply() family -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">apply() 家族</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">对数组、列表或数据框应用函数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">my_matrix <- matrix(1:9, nrow = 3)
+print(apply(my_matrix, 1, sum)) # Sum of rows
+print(lapply(list(1:3, 4:6), mean)) # Mean of each list element</code></pre>
+            </section>
+
+            <!-- read.csv() / write.csv() (文件 I/O) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">read.csv() / write.csv() (文件 I/O)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于读写 CSV 文件。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r"># 写入 CSV 文件
+# write.csv(mtcars, "mtcars.csv")
+
+# 读取 CSV 文件
+# my_data <- read.csv("mtcars.csv")
+# print(my_data)</code></pre>
+            </section>
+
+            <!-- plot() (基本绘图) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">plot() (基本绘图)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建散点图。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r"># plot(mtcars$wt, mtcars$mpg, 
+#      xlab = "Weight", ylab = "MPG", 
+#      main = "Weight vs. MPG")</code></pre>
+            </section>
+
+            <!-- summary() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">summary()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">生成对象的摘要，通常是统计摘要。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">summary(mtcars$mpg)</code></pre>
+            </section>
+
+            <!-- str() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">str()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">紧凑地显示 R 对象的内部结构。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">str(mtcars)</code></pre>
+            </section>
+
+            <!-- subset() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">subset()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">从数据框中选择子集。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">subset(mtcars, cyl == 4)</code></pre>
+            </section>
+
+            <!-- merge() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">merge()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">根据公共列合并两个数据框。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">df1 <- data.frame(ID = 1:3, Name = c("A", "B", "C"))
+df2 <- data.frame(ID = 2:4, Value = c(10, 20, 30))
+merge(df1, df2, by = "ID")</code></pre>
+            </section>
+
+            <!-- tryCatch() (错误处理) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">tryCatch() (错误处理)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于捕获和处理错误。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-r">result <- tryCatch({
+  1 / 0
+}, error = function(e) {
+  message("Error: ", e$message)
+  return(NA)
+})
+print(result)</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

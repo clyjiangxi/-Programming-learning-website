@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Java 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- System.out.println() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">System.out.println()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将文本打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+        int x = 10;
+        System.out.println("The value of x is: " + x);
+    }
+}</code></pre>
+            </section>
+
+            <!-- String.length() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.length()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String text = "Hello";
+System.out.println(text.length()); // Output: 5</code></pre>
+            </section>
+
+            <!-- ArrayList.add() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">ArrayList.add()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向 ArrayList 中添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.ArrayList;
+
+public class MyClass {
+    public static void main(String[] args) {
+        ArrayList<String> cars = new ArrayList<String>();
+        cars.add("Volvo");
+        cars.add("BMW");
+        System.out.println(cars); // Output: [Volvo, BMW]
+    }
+}</code></pre>
+            </section>
+
+            <!-- Math.random() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Math.random()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个 0.0 到 1.0 之间的随机浮点数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">System.out.println(Math.random()); // Output: (a random number between 0.0 and 1.0)</code></pre>
+            </section>
+
+            <!-- Integer.parseInt() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Integer.parseInt()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将字符串转换为整数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String strNum = "123";
+int num = Integer.parseInt(strNum);
+System.out.println(num); // Output: 123</code></pre>
+            </section>
+
+            <!-- String.valueOf() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.valueOf()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将其他类型转换为字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">int num = 123;
+String strNum = String.valueOf(num);
+System.out.println(strNum); // Output: "123"</code></pre>
+            </section>
+
+            <!-- String.equals() / String.equalsIgnoreCase() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.equals() / String.equalsIgnoreCase()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">比较字符串内容。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String str1 = "Hello";
+String str2 = "hello";
+System.out.println(str1.equals(str2)); // Output: false
+System.out.println(str1.equalsIgnoreCase(str2)); // Output: true</code></pre>
+            </section>
+
+            <!-- String.contains() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.contains()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">判断字符串是否包含指定的字符序列。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String text = "Hello World";
+System.out.println(text.contains("World")); // Output: true</code></pre>
+            </section>
+
+            <!-- String.replace() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.replace()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">替换字符串中指定的字符或字符序列。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String original = "Hello Java";
+String replaced = original.replace("Java", "World");
+System.out.println(replaced); // Output: Hello World</code></pre>
+            </section>
+
+            <!-- String.split() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.split()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">根据匹配给定的正则表达式来拆分字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">String sentence = "Java is fun";
+String[] words = sentence.split(" ");
+for (String word : words) {
+    System.out.println(word);
+}
+</code></pre>
+            </section>
+
+            <!-- List.size() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List.size()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回列表中元素的数量。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class MyClass {
+    public static void main(String[] args) {
+        List<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        System.out.println(fruits.size()); // Output: 2
+    }
+}</code></pre>
+            </section>
+
+            <!-- List.get() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List.get()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回列表中指定位置的元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class MyClass {
+    public static void main(String[] args) {
+        List<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        System.out.println(fruits.get(0)); // Output: Apple
+    }
+}
+</code></pre>
+            </section>
+
+            <!-- List.remove() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List.remove()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">从列表中移除指定位置的元素或指定的元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class MyClass {
+    public static void main(String[] args) {
+        List<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.remove("Apple");
+        System.out.println(fruits); // Output: [Banana]
+    }
+}</code></pre>
+            </section>
+
+            <!-- Map.put() / Map.get() / Map.containsKey() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Map.put() / Map.get() / Map.containsKey()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">Map 的常用操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+public class MyClass {
+    public static void main(String[] args) {
+        Map<String, Integer> ages = new HashMap<>();
+        ages.put("Alice", 30);
+        ages.put("Bob", 25);
+        System.out.println(ages.get("Alice")); // Output: 30
+        System.out.println(ages.containsKey("Bob")); // Output: true
+    }
+}</code></pre>
+            </section>
+
+            <!-- try-catch (异常处理) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">try-catch (异常处理)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于捕获和处理运行时错误。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">public class MyClass {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage()); // Output: Error: / by zero
+        }
+    }
+}</code></pre>
+            </section>
+
+            <!-- for-each 循环 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">for-each 循环</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于遍历数组或集合中的元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+public class MyClass {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>();
+        names.add("Alice");
+        names.add("Bob");
+        for (String name : names) {
+            System.out.println(name);
+        }
+    }
+}</code></pre>
+            </section>
+
+            <!-- BufferedReader / BufferedWriter (文件 I/O) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">BufferedReader / BufferedWriter (文件 I/O)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于高效地读写字符流。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-java">import java.io.*;
+
+public class FileIO {
+    public static void main(String[] args) {
+        // 写入文件
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("output.txt"))) {
+            writer.write("Hello from Java file!\n");
+            writer.write("Another line.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // 读取文件
+        try (BufferedReader reader = new BufferedReader(new FileReader("output.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

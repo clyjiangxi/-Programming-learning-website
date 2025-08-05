@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotlin 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Kotlin 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- println() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">println()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将信息打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">fun main() {
+    println("Hello, Kotlin!")
+    val x = 10
+    println("The value of x is: $x")
+}</code></pre>
+            </section>
+
+            <!-- .length -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.length</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串或集合的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">val text = "Kotlin"
+println(text.length) // Output: 6
+
+val numbers = listOf(1, 2, 3)
+println(numbers.size) // Output: 3</code></pre>
+            </section>
+
+            <!-- .add() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.add()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向可变集合中添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">val fruits = mutableListOf("apple", "banana")
+fruits.add("orange")
+println(fruits) // Output: [apple, banana, orange]</code></pre>
+            </section>
+
+            <!-- .random() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.random()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个随机数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">import kotlin.random.Random
+
+fun main() {
+    println(Random.nextDouble()) // Output: (a random double between 0.0 and 1.0)
+    println(Random.nextInt(1, 100)) // Output: (a random integer between 1 and 99)
+}</code></pre>
+            </section>
+
+            <!-- .toInt() / .toDouble() / .toString() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.toInt() / .toDouble() / .toString()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于类型转换。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">val strNum = "123"
+val numInt = strNum.toInt()
+println(numInt) // Output: 123
+
+val numDouble = "3.14".toDouble()
+println(numDouble) // Output: 3.14
+
+val numString = 123.toString()
+println(numString) // Output: "123"</code></pre>
+            </section>
+
+            <!-- .map() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.map()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建一个新列表，其中包含对原始列表中每个元素执行给定转换函数的结果。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-kotlin">val numbers = listOf(1, 2, 3)
+val doubled = numbers.map { it * 2 }
+println(doubled) // Output: [2, 4, 6]</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

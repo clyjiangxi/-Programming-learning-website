@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">C++ 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- std::cout -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::cout</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于向控制台输出信息。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout << "Hello, C++!" << std::endl;
+    int x = 10;
+    std::cout << "The value of x is: " << x << std::endl;
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::cin -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::cin</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于从控制台读取用户输入。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name;
+    std::cout << "Enter your name: ";
+    std::cin >> name;
+    std::cout << "Hello, " << name << "!" << std::endl;
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::string::length() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::string::length()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string text = "Hello";
+    std::cout << text.length() << std::endl; // Output: 5
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::string::find() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::string::find()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">在字符串中查找子字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string text = "Hello World";
+    size_t found = text.find("World");
+    if (found != std::string::npos) {
+        std::cout << "Found at: " << found << std::endl; // Output: Found at: 6
+    }
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::string::substr() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::string::substr()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">提取字符串的子字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string text = "Hello World";
+    std::string sub = text.substr(0, 5);
+    std::cout << sub << std::endl; // Output: Hello
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::vector::push_back() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::vector::push_back()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向 vector 的末尾添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector<int> numbers;
+    numbers.push_back(10);
+    numbers.push_back(20);
+    for (int num : numbers) {
+        std::cout << num << " "; // Output: 10 20
+    }
+    std::cout << std::endl;
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::vector::size() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::vector::size()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回 vector 中元素的数量。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector<int> numbers = {1, 2, 3};
+    std::cout << numbers.size() << std::endl; // Output: 3
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::vector::at() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::vector::at()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">访问 vector 中指定位置的元素，带边界检查。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector<int> numbers = {10, 20, 30};
+    std::cout << numbers.at(1) << std::endl; // Output: 20
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::vector::pop_back() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::vector::pop_back()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">删除 vector 的最后一个元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector<int> numbers = {10, 20, 30};
+    numbers.pop_back();
+    for (int num : numbers) {
+        std::cout << num << " "; // Output: 10 20
+    }
+    std::cout << std::endl;
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::sort() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::sort()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">对容器中的元素进行排序。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt; // For std::sort
+
+int main() {
+    std::vector<int> numbers = {5, 2, 8, 1, 9};
+    std::sort(numbers.begin(), numbers.end());
+    for (int num : numbers) {
+        std::cout << num << " "; // Output: 1 2 5 8 9
+    }
+    std::cout << std::endl;
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::abs() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::abs()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回数字的绝对值。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cmath&gt; // For std::abs
+
+int main() {
+    int num = -10;
+    double d_num = -5.7;
+    std::cout << std::abs(num) << std::endl; // Output: 10
+    std::cout << std::abs(d_num) << std::endl; // Output: 5.7
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::map::insert() / std::map::at() / std::map::count() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::map::insert() / std::map::at() / std::map::count()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">Map 的常用操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::map<std::string, int> ages;
+    ages.insert(std::make_pair("Alice", 30));
+    ages["Bob"] = 25; // Another way to insert or update
+    
+    std::cout << ages.at("Alice") << std::endl; // Output: 30
+    
+    if (ages.count("Bob")) {
+        std::cout << "Bob exists with age: " << ages["Bob"] << std::endl; // Output: Bob exists with age: 25
+    }
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- std::unique_ptr / std::shared_ptr (智能指针) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">std::unique_ptr / std::shared_ptr (智能指针)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于自动管理内存。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+
+int main() {
+    // unique_ptr
+    std::unique_ptr<int> uniquePtr = std::make_unique<int>(100);
+    std::cout << "Unique Ptr Value: " << *uniquePtr << std::endl; // Output: Unique Ptr Value: 100
+
+    // shared_ptr
+    std::shared_ptr<int> sharedPtr1 = std::make_shared<int>(200);
+    std::shared_ptr<int> sharedPtr2 = sharedPtr1;
+    std::cout << "Shared Ptr Value: " << *sharedPtr1 << std::endl; // Output: Shared Ptr Value: 200
+    std::cout << "Shared Ptr Use Count: " << sharedPtr1.use_count() << std::endl; // Output: Shared Ptr Use Count: 2
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- try-catch (异常处理) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">try-catch (异常处理)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于捕获和处理运行时错误。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stdexcept&gt; // For std::runtime_error
+
+int main() {
+    try {
+        throw std::runtime_error("Something went wrong!");
+    } catch (const std::runtime_error& e) {
+        std::cout << "Caught exception: " << e.what() << std::endl; // Output: Caught exception: Something went wrong!
+    }
+    return 0;
+}</code></pre>
+            </section>
+
+            <!-- 文件 I/O (使用 fstream) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">文件 I/O (使用 fstream)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于文件读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+
+int main() {
+    // 写入文件
+    std::ofstream outFile("example.txt");
+    if (outFile.is_open()) {
+        outFile << "Hello from C++ file!" << std::endl;
+        outFile.close();
+    } else {
+        std::cout << "Unable to open file for writing." << std::endl;
+    }
+
+    // 读取文件
+    std::string line;
+    std::ifstream inFile("example.txt");
+    if (inFile.is_open()) {
+        while (getline(inFile, line)) {
+            std::cout << line << std::endl; // Output: Hello from C++ file!
+        }
+        inFile.close();
+    } else {
+        std::cout << "Unable to open file for reading." << std::endl;
+    }
+    return 0;
+}</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

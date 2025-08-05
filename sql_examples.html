@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL 常用功能示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">SQL 常用功能</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用功能示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- SELECT -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">SELECT</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">从数据库中选取数据。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT column1, column2 FROM table_name WHERE condition;</code></pre>
+            </section>
+
+            <!-- WHERE 子句 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">WHERE 子句</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于提取那些满足指定条件的记录。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT * FROM Customers WHERE Country = 'Mexico';</code></pre>
+            </section>
+
+            <!-- ORDER BY 子句 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">ORDER BY 子句</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于对结果集进行排序。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT * FROM Customers ORDER BY Country DESC;</code></pre>
+            </section>
+
+            <!-- GROUP BY 子句 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">GROUP BY 子句</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将结果集按照一个或多个列进行分组。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country;</code></pre>
+            </section>
+
+            <!-- JOIN (INNER JOIN, LEFT JOIN, RIGHT JOIN) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">JOIN (INNER JOIN, LEFT JOIN, RIGHT JOIN)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于组合来自两个或多个表的行。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT Orders.OrderID, Customers.CustomerName
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID;</code></pre>
+            </section>
+
+            <!-- COUNT() / SUM() / AVG() / MIN() / MAX() (聚合函数) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">COUNT() / SUM() / AVG() / MIN() / MAX() (聚合函数)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于对列进行计算。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT COUNT(ProductID) FROM Products;
+SELECT SUM(Price) FROM Products;
+SELECT AVG(Price) FROM Products;
+SELECT MIN(Price) FROM Products;
+SELECT MAX(Price) FROM Products;</code></pre>
+            </section>
+
+            <!-- DISTINCT -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">DISTINCT</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于返回唯一不同的值。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT DISTINCT Country FROM Customers;</code></pre>
+            </section>
+
+            <!-- LIKE (模式匹配) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">LIKE (模式匹配)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于在 WHERE 子句中搜索指定模式。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">SELECT * FROM Customers WHERE CustomerName LIKE 'a%';</code></pre>
+            </section>
+
+            <!-- INSERT INTO ... SELECT -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">INSERT INTO ... SELECT</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">从一个表复制数据到另一个表。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">INSERT INTO Customers (CustomerName, Country)
+SELECT SupplierName, Country FROM Suppliers WHERE Country = 'Germany';</code></pre>
+            </section>
+
+            <!-- DROP TABLE -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">DROP TABLE</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">删除数据库中的表。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">DROP TABLE Shippers;</code></pre>
+            </section>
+
+            <!-- TRUNCATE TABLE -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">TRUNCATE TABLE</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">删除表内的数据，但保留表结构。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">TRUNCATE TABLE Categories;</code></pre>
+            </section>
+
+            <!-- CREATE INDEX -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">CREATE INDEX</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">在表中创建索引。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-sql">CREATE INDEX idx_lastname
+ON Persons (LastName);</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

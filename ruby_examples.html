@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Ruby 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- puts -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">puts</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将字符串打印到控制台，并在末尾添加换行符。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">puts "Hello, Ruby!"
+x = 10
+puts "The value of x is: #{x}"</code></pre>
+            </section>
+
+            <!-- gets -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">gets</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">从标准输入读取一行。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby"># print "Enter your name: "
+# name = gets.chomp
+# puts "Hello, #{name}!"</code></pre>
+            </section>
+
+            <!-- .length -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.length</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串或数组的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">text = "Hello"
+puts text.length # Output: 5
+
+numbers = [1, 2, 3]
+puts numbers.length # Output: 3</code></pre>
+            </section>
+
+            <!-- .push -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.push</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向数组末尾添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">fruits = ["apple", "banana"]
+fruits.push("orange")
+puts fruits.inspect # Output: ["apple", "banana", "orange"]</code></pre>
+            </section>
+
+            <!-- .each -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.each</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">遍历集合中的每个元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">numbers = [1, 2, 3]
+numbers.each do |num|
+  puts num
+end</code></pre>
+            </section>
+
+            <!-- .map -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.map</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建一个新数组，其中包含对原始集合中每个元素执行块的结果。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">numbers = [1, 2, 3]
+doubled = numbers.map { |num| num * 2 }
+puts doubled.inspect # Output: [2, 4, 6]</code></pre>
+            </section>
+
+            <!-- String#gsub -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String#gsub</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">替换字符串中所有匹配的模式。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">text = "hello world hello"
+new_text = text.gsub("hello", "hi")
+puts new_text # Output: hi world hi</code></pre>
+            </section>
+
+            <!-- Array#select -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Array#select</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个新数组，其中包含通过给定块的元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">numbers = [1, 2, 3, 4, 5]
+even_numbers = numbers.select { |num| num % 2 == 0 }
+puts even_numbers.inspect # Output: [2, 4]</code></pre>
+            </section>
+
+            <!-- Hash#each -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Hash#each</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">遍历哈希中的每个键值对。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">person = { name: "Alice", age: 30 }
+person.each do |key, value|
+  puts "#{key}: #{value}"
+end</code></pre>
+            </section>
+
+            <!-- File.read / File.write (文件 I/O) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">File.read / File.write (文件 I/O)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于文件读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby"># 写入文件
+# File.write("my_file.txt", "Hello from Ruby file!")
+
+# 读取文件
+# content = File.read("my_file.txt")
+# puts content</code></pre>
+            </section>
+
+            <!-- JSON.parse / JSON.generate (JSON 编解码) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">JSON.parse / JSON.generate (JSON 编解码)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于 JSON 数据的编码和解码。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">require 'json'
+
+# 编码
+data = { name: "Bob", age: 25 }
+json_string = JSON.generate(data)
+puts json_string # Output: {"name":"Bob","age":25}
+
+# 解码
+parsed_data = JSON.parse(json_string)
+puts parsed_data["name"] # Output: Bob</code></pre>
+            </section>
+
+            <!-- Time.now -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Time.now</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">获取当前时间。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">puts Time.now # Output: Current date and time</code></pre>
+            </section>
+
+            <!-- begin...rescue (异常处理) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">begin...rescue (异常处理)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于捕获和处理异常。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-ruby">begin
+  result = 10 / 0
+rescue ZeroDivisionError => e
+  puts "Error: #{e.message}" # Output: Error: divided by 0
+end</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

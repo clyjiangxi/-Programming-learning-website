@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编程语言学习</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        localStorage.removeItem('theme'); // Clear any previous theme setting
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            console.log('切换主题按钮被点击！');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        function toggleCodeBlock(id) {
+            const element = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                element.style.maxHeight = element.scrollHeight + 'px';
+                icon.classList.add('rotate-180');
+            } else {
+                element.style.maxHeight = '0';
+                element.addEventListener('transitionend', function() {
+                    element.classList.add('hidden');
+                }, { once: true });
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg py-6 px-4 md:px-8 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-gray-100 mr-4 tracking-tight">爱学习</h1>
+            <span class="text-xl text-gray-600 dark:text-gray-400 hidden md:block">多种编程语言</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-6 py-10 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            </div>
+    </main>
+    <script>
+        const languages = [
+            {
+                name: "Python",
+                helloWorld: "print(\"Hello, World!\")",
+                examplePage: "python_examples.html"
+            },
+            {
+                name: "JavaScript",
+                helloWorld: "console.log(\"Hello, World!\");",
+                examplePage: "javascript_examples.html"
+            },
+            {
+                name: "Java",
+                helloWorld: "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
+                examplePage: "java_examples.html"
+            },
+            {
+                name: "C++",
+                helloWorld: "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, World!\" << std::endl;\n    return 0;\n}",
+                examplePage: "cpp_examples.html"
+            },
+            {
+                name: "Go",
+                helloWorld: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Hello, World!\")\n}",
+                examplePage: "go_examples.html"
+            },
+            {
+                name: "Rust",
+                helloWorld: "fn main() {\n    println!(\"Hello, World!\");\n}",
+                examplePage: "rust_examples.html"
+            },
+            {
+                name: "C#",
+                helloWorld: "using System;\n\nclass Program\n{\n    static void Main(string[] args)\n    {\n        Console.WriteLine(\"Hello, World!\");\n    }\n}",
+                examplePage: "csharp_examples.html"
+            },
+            {
+                name: "PHP",                
+		helloWorld: "<?php \n  echo \"Hello, World!\";\n?>",                
+		examplePage: "php_examples.html"
+            },
+            {
+                name: "Ruby",
+                helloWorld: "puts \"Hello, World!\"",
+                examplePage: "ruby_examples.html"
+            },
+            {
+                name: "Swift",
+                helloWorld: "print(\"Hello, World!\")",
+                examplePage: "swift_examples.html"
+            },
+            {
+                name: "Kotlin",
+                helloWorld: "fun main() {\n    println(\"Hello, World!\")\n}",
+                examplePage: "kotlin_examples.html"
+            },
+            {
+                name: "TypeScript",
+                helloWorld: "console.log(\"Hello, World!\");",
+                examplePage: "typescript_examples.html"
+            },
+            {
+                name: "HTML",
+                helloWorld: "<!DOCTYPE html>\n<html>\n<body>\n\n<h1>Hello, World!</h1>\n\n</body>\n</html>",
+                examplePage: "html_examples.html"
+            },
+            {
+                name: "CSS",
+                helloWorld: "/* No direct \"Hello World\" output in CSS, but can style text */\nbody::before {\n    content: \"Hello, World!\";\n    display: block;\n    text-align: center;\n    font-size: 2em;\n    color: blue;\n}",
+                examplePage: "css_examples.html"
+            },
+            {
+                name: "SQL",
+                helloWorld: "-- SQL 的“Hello World”通常通过选择字符串来完成\nSELECT 'Hello, World!';",
+                examplePage: "sql_examples.html"
+            },
+            {
+                name: "Bash",
+                helloWorld: "echo \"Hello, World!\"",
+                examplePage: "bash_examples.html"
+            },
+            {
+                name: "Perl",
+                helloWorld: "print \"Hello, World!\n\";",
+                examplePage: "perl_examples.html"
+            },
+            {
+                name: "R",
+                helloWorld: "cat(\"Hello, World!\n\")",
+                examplePage: "r_examples.html"
+            },
+            {
+                name: "Scala",
+                helloWorld: "object HelloWorld extends App {\n    println(\"Hello, World!\")\n}",
+                examplePage: "scala_examples.html"
+            },
+            {
+                name: "Dart",
+                helloWorld: "void main() {\n  print('Hello, World!');\n}",
+                examplePage: "dart_examples.html"
+            }
+        ];
+
+        function createLanguageCard(language) {
+            return `
+                <section class="flex flex-col p-8 rounded-2xl shadow-xl bg-white dark:bg-gray-800 transform hover:scale-102 transition-all duration-300 ease-in-out border border-gray-100 dark:border-gray-700">
+                    <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">${language.name}</h2>
+                    <pre class="bg-gray-100 dark:bg-gray-900 p-5 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700"><code class="language-${language.name.toLowerCase()}">${escapeHtml(language.helloWorld)}</code></pre>
+                    <a href="${language.examplePage}" class="block mt-auto text-center px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-300 shadow-md">查看更多示例</a>
+                </section>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const languageGrid = document.querySelector('.grid.grid-cols-1');
+            if (languageGrid) {
+                languages.forEach(language => {
+                    languageGrid.innerHTML += createLanguageCard(language);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

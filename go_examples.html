@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Go 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- fmt.Println() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">fmt.Println()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将信息打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, Go!")
+    x := 10
+    fmt.Println("The value of x is:", x)
+}</code></pre>
+            </section>
+
+            <!-- fmt.Printf() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">fmt.Printf()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于格式化输出。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    name := "Go"
+    age := 10
+    fmt.Printf("Hello, %s! You are %d years old.\n", name, age)
+}</code></pre>
+            </section>
+
+            <!-- len() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">len()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串、数组、切片、映射或通道的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    mySlice := []int{1, 2, 3, 4, 5}
+    fmt.Println(len(mySlice))
+
+    myString := "Hello"
+    fmt.Println(len(myString))
+}</code></pre>
+            </section>
+
+            <!-- make() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">make()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于创建切片、映射和通道。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    mySlice := make([]int, 5, 10) // type, length, capacity
+    fmt.Println(len(mySlice))
+
+    myMap := make(map[string]int)
+    myMap["apple"] = 1
+    fmt.Println(myMap["apple"])
+}</code></pre>
+            </section>
+
+            <!-- append() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">append()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向切片追加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    s := []int{1, 2, 3}
+    s = append(s, 4, 5)
+    fmt.Println(s) // Output: [1 2 3 4 5]
+}</code></pre>
+            </section>
+
+            <!-- cap() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">cap()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回切片、映射或通道的容量。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    s := make([]int, 5, 10)
+    fmt.Println(cap(s)) // Output: 10
+}
+</code></pre>
+            </section>
+
+            <!-- copy() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">copy()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将源切片中的元素复制到目标切片。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+    src := []int{1, 2, 3}
+    dst := make([]int, 2)
+    n := copy(dst, src)
+    fmt.Println(dst, n) // Output: [1 2] 2
+}</code></pre>
+            </section>
+
+            <!-- strconv.Atoi() / strconv.Itoa() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">strconv.Atoi() / strconv.Itoa()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">字符串和整数之间的转换。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() {
+    s := "123"
+    i, _ := strconv.Atoi(s)
+    fmt.Println(i) // Output: 123
+
+    j := 456
+    t := strconv.Itoa(j)
+    fmt.Println(t) // Output: 456
+}</code></pre>
+            </section>
+
+            <!-- strings.Contains() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">strings.Contains()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">检查字符串是否包含子字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+    fmt.Println(strings.Contains("seafood", "foo")) // Output: true
+    fmt.Println(strings.Contains("seafood", "bar")) // Output: false
+}
+</code></pre>
+            </section>
+
+            <!-- strings.Join() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">strings.Join()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">使用分隔符连接字符串切片。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+    s := []string{"foo", "bar", "baz"}
+    fmt.Println(strings.Join(s, ", ")) // Output: foo, bar, baz
+}
+</code></pre>
+            </section>
+
+            <!-- strings.Split() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">strings.Split()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">根据分隔符将字符串拆分为切片。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+    fmt.Printf("%q\n", strings.Split("a,b,c", ",")) // Output: ["a" "b" "c"]
+}
+</code></pre>
+            </section>
+
+            <!-- time.Now() / time.Since() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">time.Now() / time.Since()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">获取当前时间并计算时间差。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+    start := time.Now()
+    time.Sleep(time.Second)
+    end := time.Now()
+    fmt.Println(end.Sub(start)) // Output: ~1s
+}
+</code></pre>
+            </section>
+
+            <!-- ioutil.ReadFile() / ioutil.WriteFile() (文件 I/O) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">ioutil.ReadFile() / ioutil.WriteFile() (文件 I/O)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于文件读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"io/ioutil"
+)
+
+func main() {
+    // 写入文件
+    err := ioutil.WriteFile("output.txt", []byte("Hello from Go file!"), 0644)
+    if err != nil {
+        fmt.Println(err)
+    }
+
+    // 读取文件
+    data, err := ioutil.ReadFile("output.txt")
+    if err != nil {
+        fmt.Println(err)
+    }
+    fmt.Println(string(data)) // Output: Hello from Go file!
+}
+</code></pre>
+            </section>
+
+            <!-- json.Marshal() / json.Unmarshal() (JSON 编解码) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">json.Marshal() / json.Unmarshal() (JSON 编解码)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于 JSON 数据的编码和解码。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type Person struct {
+    Name string
+    Age  int
+}
+
+func main() {
+    // 编码
+    p1 := Person{Name: "Alice", Age: 30}
+    b, err := json.Marshal(p1)
+    if err != nil {
+        fmt.Println(err)
+    }
+    fmt.Println(string(b)) // Output: {"Name":"Alice","Age":30}
+
+    // 解码
+    var p2 Person
+    err = json.Unmarshal(b, &p2)
+    if err != nil {
+        fmt.Println(err)
+    }
+    fmt.Println(p2.Name, p2.Age) // Output: Alice 30
+}
+</code></pre>
+            </section>
+
+            <!-- goroutine 和 channel (并发) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">goroutine 和 channel (并发)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">Go 语言的并发原语。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-go">package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func producer(ch chan int) {
+    for i := 0; i < 5; i++ {
+        ch <- i // Send i to channel ch
+        time.Sleep(time.Millisecond * 100)
+    }
+    close(ch) // Close the channel when done
+}
+
+func consumer(ch chan int) {
+    for num := range ch { // Receive from channel until it's closed
+        fmt.Println("Received:", num)
+    }
+}
+
+func main() {
+    ch := make(chan int)
+    go producer(ch)
+    consumer(ch)
+    fmt.Println("Done")
+}
+</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

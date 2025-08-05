@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 内置函数示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Python 内置函数</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- print() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">print()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将消息打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">print("Hello from Python!")
+x = 10
+print("The value of x is:", x)</code></pre>
+            </section>
+
+            <!-- len() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">len()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回对象（字符串、列表、元组、字典等）的长度（项目数）。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">my_list = [1, 2, 3, 4, 5]
+print(len(my_list))
+
+my_string = "Hello"
+print(len(my_string))</code></pre>
+            </section>
+
+            <!-- type() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">type()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回对象的类型。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">num = 10
+print(type(num))
+
+text = "Python"
+print(type(text))</code></pre>
+            </section>
+
+            <!-- input() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">input()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">允许用户输入数据。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python"># name = input("Enter your name: ")
+# print("Hello, " + name)</code></pre>
+            </section>
+
+            <!-- range() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">range()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">生成一个数字序列。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">for i in range(5):
+    print(i)
+
+for i in range(2, 8):
+    print(i)</code></pre>
+            </section>
+
+            <!-- sum() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">sum()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回可迭代对象中所有项目的总和。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">numbers = [1, 2, 3, 4, 5]
+total = sum(numbers)
+print(total)</code></pre>
+            </section>
+
+            <!-- max() and min() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">max() 和 min()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回可迭代对象中的最大/最小项目。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">numbers = [10, 5, 20, 15]
+print(max(numbers))
+print(min(numbers))</code></pre>
+            </section>
+
+            <!-- abs() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">abs()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回数字的绝对值。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">print(abs(-10))
+print(abs(5.7))</code></pre>
+            </section>
+
+            <!-- round() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">round()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将数字四舍五入到指定的小数位数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">print(round(3.14159, 2))
+print(round(4.5))</code></pre>
+            </section>
+
+            <!-- str(), int(), float() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">str(), int(), float()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于类型转换。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">num_str = str(123)
+print(type(num_str))
+
+str_num = "456"
+num_int = int(str_num)
+print(type(num_int))
+
+num_float = float("7.89")
+print(type(num_float))</code></pre>
+            </section>
+
+            <!-- list(), dict(), set(), tuple() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">list(), dict(), set(), tuple()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于创建或转换数据结构。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">my_list = list("abc")
+print(my_list)
+
+my_dict = dict(name="Alice", age=30)
+print(my_dict)
+
+my_set = set([1, 2, 2, 3])
+print(my_set)
+
+my_tuple = tuple([1, 2, 3])
+print(my_tuple)</code></pre>
+            </section>
+
+            <!-- sorted() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">sorted()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个新排序的列表。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">numbers = [5, 2, 8, 1, 9]
+sorted_numbers = sorted(numbers)
+print(sorted_numbers) # Output: [1, 2, 5, 8, 9]
+
+words = ["banana", "apple", "cherry"]
+sorted_words = sorted(words)
+print(sorted_words) # Output: ["apple", "banana", "cherry"]</code></pre>
+            </section>
+
+            <!-- map() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">map()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">对可迭代对象中的每个项目应用一个函数，并返回一个迭代器。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">numbers = [1, 2, 3]
+doubled = list(map(lambda x: x * 2, numbers))
+print(doubled) # Output: [2, 4, 6]</code></pre>
+            </section>
+
+            <!-- filter() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">filter()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">根据函数筛选可迭代对象中的项目。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">numbers = [1, 2, 3, 4, 5]
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(even_numbers) # Output: [2, 4]</code></pre>
+            </section>
+
+            <!-- zip() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">zip()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将多个可迭代对象中的元素打包成元组的迭代器。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">names = ["Alice", "Bob"]
+ages = [30, 25]
+combined = list(zip(names, ages))
+print(combined) # Output: [('Alice', 30), ('Bob', 25)]</code></pre>
+            </section>
+
+            <!-- enumerate() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">enumerate()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将可迭代对象中的每个项目与一个索引配对。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">fruits = ["apple", "banana", "cherry"]
+for index, fruit in enumerate(fruits):
+    print(f"{index}: {fruit}")</code></pre>
+            </section>
+
+            <!-- all() and any() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">all() 和 any()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">检查可迭代对象中的所有或任意元素是否为真。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">list1 = [True, True, False]
+print(all(list1)) # Output: False
+print(any(list1)) # Output: True</code></pre>
+            </section>
+
+            <!-- isinstance() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">isinstance()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">检查对象是否是指定类或其子类的实例。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python">x = 10
+print(isinstance(x, int)) # Output: True
+print(isinstance(x, str)) # Output: False</code></pre>
+            </section>
+
+            <!-- open() (文件操作) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">open() (文件操作)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于打开文件进行读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python"># 写入文件
+# with open("my_file.txt", "w") as f:
+#     f.write("Hello, file!\n")
+#     f.write("This is a new line.")
+
+# 读取文件
+# with open("my_file.txt", "r") as f:
+#     content = f.read()
+#     print(content)</code></pre>
+            </section>
+
+            <!-- dir() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">dir()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回对象的所有属性和方法。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python"># print(dir([])) # 列出列表对象的所有方法和属性
+# print(dir("hello")) # 列出字符串对象的所有方法和属性</code></pre>
+            </section>
+
+            <!-- help() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">help()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">获取对象的帮助信息。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-python"># help(len) # 获取 len() 函数的帮助信息
+# help(str) # 获取 str 类型（字符串）的帮助信息</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">TypeScript 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- console.log() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">console.log()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于在控制台输出信息。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">console.log("Hello, TypeScript!");
+let x: number = 10;
+console.log("The value of x is:", x);</code></pre>
+            </section>
+
+            <!-- Array.prototype.push() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Array.prototype.push()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向数组的末尾添加一个或多个元素，并返回新的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let fruits: string[] = ["apple", "banana"];
+fruits.push("orange");
+console.log(fruits); // Output: ["apple", "banana", "orange"]</code></pre>
+            </section>
+
+            <!-- String.prototype.length -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.prototype.length</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let text: string = "Hello";
+console.log(text.length); // Output: 5</code></pre>
+            </section>
+
+            <!-- Math.random() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Math.random()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个 0 到 1 之间的伪随机浮点数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">console.log(Math.random()); // Output: (a random number between 0 and 1)</code></pre>
+            </section>
+
+            <!-- Date() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Date()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于创建日期和时间对象。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let d: Date = new Date();
+console.log(d); // Output: (current date and time)</code></pre>
+            </section>
+
+            <!-- JSON.parse() and JSON.stringify() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">JSON.parse() 和 JSON.stringify()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于 JSON 字符串和 TypeScript 对象之间的转换。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let jsonString: string = '{"name": "Alice", "age": 30}';
+let obj: any = JSON.parse(jsonString);
+console.log(obj.name); // Output: Alice
+
+let newObj: { city: string, population: number } = { city: "New York", population: 8000000 };
+let newJsonString: string = JSON.stringify(newObj);
+console.log(newJsonString); // Output: {"city":"New York","population":8000000}</code></pre>
+            </section>
+
+            <!-- Array.prototype.forEach() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Array.prototype.forEach()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">对数组的每个元素执行一次给定的函数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let numbers: number[] = [1, 2, 3];
+numbers.forEach(num => {
+    console.log(num);
+});</code></pre>
+            </section>
+
+            <!-- Array.prototype.reduce() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Array.prototype.reduce()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">对数组中的所有元素执行一个由您提供的 reducer 函数（升序执行），将其结果汇总为单个返回值。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let numbers: number[] = [1, 2, 3, 4, 5];
+let sum: number = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+console.log(sum); // Output: 15</code></pre>
+            </section>
+
+            <!-- String.prototype.indexOf() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.prototype.indexOf()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回调用它的 String 对象中第一次出现的指定值的索引，如果没有找到则返回 -1。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let text: string = "Hello World";
+console.log(text.indexOf("World")); // Output: 6
+console.log(text.indexOf("foo")); // Output: -1</code></pre>
+            </section>
+
+            <!-- String.prototype.substring() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.prototype.substring()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回一个字符串在开始索引到结束索引之间（不包括结束索引）的一部分。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let text: string = "Hello World";
+console.log(text.substring(0, 5)); // Output: "Hello"</code></pre>
+            </section>
+
+            <!-- Number.parseInt() / Number.parseFloat() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Number.parseInt() / Number.parseFloat()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将字符串解析为整数或浮点数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let intStr: string = "123";
+console.log(Number.parseInt(intStr)); // Output: 123
+
+let floatStr: string = "3.14";
+console.log(Number.parseFloat(floatStr)); // Output: 3.14</code></pre>
+            </section>
+
+            <!-- Object.keys() / Object.values() / Object.entries() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Object.keys() / Object.values() / Object.entries()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回对象属性的键、值或键值对数组。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let obj: { [key: string]: number } = { a: 1, b: 2, c: 3 };
+console.log(Object.keys(obj));   // Output: ["a", "b", "c"]
+console.log(Object.values(obj)); // Output: [1, 2, 3]
+console.log(Object.entries(obj)); // Output: [["a", 1], ["b", 2], ["c", 3]]</code></pre>
+            </section>
+
+            <!-- Promise -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Promise</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于处理异步操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let myPromise: Promise<string> = new Promise((resolve, reject) => {
+    let success: boolean = true;
+    if (success) {
+        resolve("Success!");
+    } else {
+        reject("Failure!");
+    }
+});
+
+myPromise.then(message => {
+    console.log(message); // Output: Success!
+}).catch(error => {
+    console.error(error);
+});</code></pre>
+            </section>
+
+            <!-- fetch() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">fetch()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于发起网络请求。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">// fetch('https://api.example.com/data')
+//     .then(response => response.json())
+//     .then(data => console.log(data))
+//     .catch(error => console.error('Error:', error));</code></pre>
+            </section>
+
+            <!-- localStorage / sessionStorage -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">localStorage / sessionStorage</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于在浏览器中存储数据。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">localStorage.setItem('username', 'Alice');
+let user: string | null = localStorage.getItem('username');
+console.log(user); // Output: Alice
+localStorage.removeItem('username');</code></pre>
+            </section>
+
+            <!-- document.getElementById() / document.querySelector() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">document.getElementById() / document.querySelector()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于选择 DOM 元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">// Assuming an element with id="myElement" exists
+// let elementById = document.getElementById("myElement");
+// console.log(elementById);
+
+// Assuming an element with class="myClass" exists
+// let elementByClass = document.querySelector(".myClass");
+// console.log(elementByClass);</code></pre>
+            </section>
+
+            <!-- addEventListener() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">addEventListener()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于为元素添加事件监听器。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">// Assuming a button with id="myButton" exists
+// document.getElementById("myButton").addEventListener("click", () => {
+//     alert("Button clicked!");
+// });</code></pre>
+            </section>
+
+            <!-- interface -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">interface</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">定义对象的结构。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">interface User {
+    id: number;
+    name: string;
+}
+
+const user: User = { id: 1, name: "TypeScript User" };
+console.log(user);</code></pre>
+            </section>
+
+            <!-- class -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">class</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">定义类的结构和行为。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">class Greeter {
+    greeting: string;
+
+    constructor(message: string) {
+        this.greeting = message;
+    }
+
+    greet(): string {
+        return "Hello, " + this.greeting;
+    }
+}
+
+let greeter = new Greeter("world");
+console.log(greeter.greet());</code></pre>
+            </section>
+
+            <!-- enum -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">enum</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">定义一组命名的常量。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">enum Color {
+    Red,
+    Green,
+    Blue,
+}
+
+let c: Color = Color.Green;
+console.log(c); // Output: 1 (default index)</code></pre>
+            </section>
+
+            <!-- 类型断言 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">类型断言</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">告诉编译器你比它更了解某个值的类型。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-typescript">let someValue: any = "this is a string";
+let strLength: number = (<string>someValue).length;
+console.log(strLength); // Output: 16</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

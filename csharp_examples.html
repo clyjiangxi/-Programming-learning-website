@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">C# 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Console.WriteLine() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Console.WriteLine()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将文本打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Console.WriteLine("Hello, C#!");
+        int x = 10;
+        Console.WriteLine("The value of x is: " + x);
+    }
+}</code></pre>
+            </section>
+
+            <!-- string.Format() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">string.Format()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将一个或多个指定对象的格式项替换为指定字符串中的文本等效项。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string name = "Alice";
+        int age = 30;
+        string message = string.Format("Name: {0}, Age: {1}", name, age);
+        Console.WriteLine(message); // Output: Name: Alice, Age: 30
+    }
+}</code></pre>
+            </section>
+
+            <!-- String.Length -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.Length</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串中的字符数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string text = "Hello";
+        Console.WriteLine(text.Length); // Output: 5
+    }
+}</code></pre>
+            </section>
+
+            <!-- List<T>.Add() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List&lt;T&gt;.Add()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">向 List 中添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        List<string> cars = new List<string>();
+        cars.Add("Volvo");
+        cars.Add("BMW");
+        foreach (string car in cars)
+        {
+            Console.WriteLine(car);
+        }
+    }
+}</code></pre>
+            </section>
+
+            <!-- Math.Abs() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Math.Abs()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回指定数字的绝对值。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        int num = -10;
+        double dNum = -5.7;
+        Console.WriteLine(Math.Abs(num)); // Output: 10
+        Console.WriteLine(Math.Abs(dNum)); // Output: 5.7
+    }
+}</code></pre>
+            </section>
+
+            <!-- Convert.ToInt32() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Convert.ToInt32()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将指定类型的值转换为 32 位带符号整数。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string strNum = "123";
+        int num = Convert.ToInt32(strNum);
+        Console.WriteLine(num); // Output: 123
+    }
+}</code></pre>
+            </section>
+
+            <!-- string.IsNullOrEmpty() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">string.IsNullOrEmpty()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">指示指定的字符串是 null 还是 System.String.Empty。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string str1 = null;
+        string str2 = "";
+        string str3 = "hello";
+
+        Console.WriteLine(string.IsNullOrEmpty(str1)); // Output: True
+        Console.WriteLine(string.IsNullOrEmpty(str2)); // Output: True
+        Console.WriteLine(string.IsNullOrEmpty(str3)); // Output: False
+    }
+}</code></pre>
+            </section>
+
+            <!-- string.Join() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">string.Join()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">使用指定的分隔符连接数组的元素或集合的成员。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string[] words = { "Hello", "World", "C#" };
+        string result = string.Join(" ", words);
+        Console.WriteLine(result); // Output: Hello World C#
+    }
+}</code></pre>
+            </section>
+
+            <!-- string.Split() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">string.Split()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">将字符串拆分为子字符串数组。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string sentence = "C# is fun";
+        string[] words = sentence.Split(' ');
+        foreach (string word in words)
+        {
+            Console.WriteLine(word);
+        }
+    }
+}</code></pre>
+            </section>
+
+            <!-- DateTime.Now -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">DateTime.Now</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">获取表示当前日期和时间的 System.DateTime 对象。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Console.WriteLine(DateTime.Now); // Output: Current date and time
+    }
+}</code></pre>
+            </section>
+
+            <!-- File.ReadAllText() / File.WriteAllText() (文件 I/O) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">File.ReadAllText() / File.WriteAllText() (文件 I/O)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于文件读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+using System.IO;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        string filePath = "my_file.txt";
+        // 写入文件
+        File.WriteAllText(filePath, "Hello from C# file!");
+        Console.WriteLine("File written.");
+
+        // 读取文件
+        string content = File.ReadAllText(filePath);
+        Console.WriteLine(content); // Output: Hello from C# file!
+    }
+}</code></pre>
+            </section>
+
+            <!-- LINQ 查询 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">LINQ 查询</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于查询数据。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+using System.Linq;
+using System.Collections.Generic;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+        // 筛选偶数
+        var evenNumbers = numbers.Where(n => n % 2 == 0);
+        Console.WriteLine("Even Numbers: " + string.Join(", ", evenNumbers)); // Output: Even Numbers: 2, 4, 6, 8, 10
+
+        // 投影：每个数字乘以2
+        var doubledNumbers = numbers.Select(n => n * 2);
+        Console.WriteLine("Doubled Numbers: " + string.Join(", ", doubledNumbers)); // Output: Doubled Numbers: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
+
+        // 排序
+        var sortedNumbersDesc = numbers.OrderByDescending(n => n);
+        Console.WriteLine("Sorted Desc: " + string.Join(", ", sortedNumbersDesc)); // Output: Sorted Desc: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+    }
+}</code></pre>
+            </section>
+
+            <!-- async/await (异步编程) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">async/await (异步编程)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于编写异步代码，使其更易于阅读和维护。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-csharp">using System;
+using System.Threading.Tasks;
+
+public class Program
+{
+    public static async Task Main(string[] args)
+    {
+        Console.WriteLine("Starting async operation...");
+        await Task.Delay(2000); // Simulate a time-consuming operation
+        Console.WriteLine("Async operation completed!");
+    }
+}</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

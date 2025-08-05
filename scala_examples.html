@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scala 常用方法示例</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark pre::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .dark pre::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+        .dark pre::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500 font-sans antialiased">
+    <header class="bg-white dark:bg-gray-800 shadow-lg p-4 md:p-6 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mr-4">Scala 常用方法</h1>
+            <span class="text-lg text-gray-600 dark:text-gray-400 hidden md:block">常用方法和函数示例</span>
+        </div>
+        <button onclick="toggleTheme()" class="flex items-center px-5 py-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.459 4.577a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01zM10 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.577-.459a1 1 0 01-.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007a1 1 0 01-.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm-.459-4.577a1 1 0 01.035-1.395l.007-.01a1 1 0 011.395-.035l.01.007a1 1 0 01.035 1.395l-.007.01a1 1 0 01-1.395.035l-.01-.007z" clip-rule="evenodd"></path>
+            </svg>
+            <span>切换主题</span>
+        </button>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <a href="index.html" class="inline-block bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-md mb-6 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-300">← 返回主页</a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- println() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">println()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于将信息打印到控制台。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">object Main extends App {
+    println("Hello, Scala!")
+    val x = 10
+    println(s"The value of x is: $x")
+}</code></pre>
+            </section>
+
+            <!-- String.length -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.length</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">返回字符串的长度。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val text = "Scala"
+println(text.length) // Output: 5
+
+val numbers = List(1, 2, 3)
+println(numbers.length) // Output: 3</code></pre>
+            </section>
+
+            <!-- String.substring() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">String.substring()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">提取字符串的子字符串。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val text = "Hello Scala"
+println(text.substring(0, 5)) // Output: Hello</code></pre>
+            </section>
+
+            <!-- List.head / List.tail -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List.head / List.tail</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">获取列表的第一个元素和除第一个元素外的所有元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(1, 2, 3, 4, 5)
+println(numbers.head) // Output: 1
+println(numbers.tail) // Output: List(2, 3, 4, 5)</code></pre>
+            </section>
+
+            <!-- List.:: (cons 操作符) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">List.:: (cons 操作符)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">在列表前面添加元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(2, 3)
+val newNumbers = 1 :: numbers
+println(newNumbers) // Output: List(1, 2, 3)</code></pre>
+            </section>
+
+            <!-- .map() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.map()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建一个新集合，其中包含对原始集合中每个元素执行给定函数的结果。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(1, 2, 3)
+val doubled = numbers.map(_ * 2)
+println(doubled) // Output: List(2, 4, 6)</code></pre>
+            </section>
+
+            <!-- .filter() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.filter()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">创建一个新集合，其中包含通过所提供函数实现的测试的所有元素。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(1, 2, 3, 4, 5)
+val evenNumbers = numbers.filter(_ % 2 == 0)
+println(evenNumbers) // Output: List(2, 4)</code></pre>
+            </section>
+
+            <!-- .reduce() -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">.reduce()</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">通过将二元操作应用于所有元素来将集合中的元素组合起来。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(1, 2, 3, 4, 5)
+val sum = numbers.reduce(_ + _)
+println(sum) // Output: 15</code></pre>
+            </section>
+
+            <!-- Option (处理空值) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Option (处理空值)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">表示一个可选值：它可能包含一个值（Some），也可能不包含任何值（None）。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val someValue: Option[String] = Some("Hello")
+val noValue: Option[String] = None
+
+println(someValue.getOrElse("Default")) // Output: Hello
+println(noValue.getOrElse("Default")) // Output: Default</code></pre>
+            </section>
+
+            <!-- Try (处理异常) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">Try (处理异常)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">表示一个可能成功或失败的计算。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">import scala.util.{Try, Success, Failure}
+
+val result = Try(10 / 0)
+result match {
+  case Success(s) => println(s"Result: $s")
+  case Failure(e) => println(s"Error: ${e.getMessage}") // Output: Error: / by zero
+}</code></pre>
+            </section>
+
+            <!-- case class -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">case class</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">一种特殊的类，用于不可变数据。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">case class Person(name: String, age: Int)
+
+val person1 = Person("Alice", 30)
+println(person1.name) // Output: Alice</code></pre>
+            </section>
+
+            <!-- object (单例对象) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">object (单例对象)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">定义单例对象。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">object Greeter {
+  def greet(name: String): String = s"Hello, $name!"
+}
+
+println(Greeter.greet("Scala")) // Output: Hello, Scala!</code></pre>
+            </section>
+
+            <!-- for 表达式 -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">for 表达式</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于遍历集合和生成新的集合。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">val numbers = List(1, 2, 3)
+val doubled = for (n <- numbers) yield n * 2
+println(doubled) // Output: List(2, 4, 6)</code></pre>
+            </section>
+
+            <!-- 文件 I/O (使用 scala.io.Source) -->
+            <section class="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <h2 class="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">文件 I/O (使用 scala.io.Source)</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">用于文件读写操作。</p>
+                <pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm font-mono text-gray-800 dark:text-gray-200"><code class="language-scala">import scala.io.Source
+import java.io.{PrintWriter, File}
+
+// 写入文件
+val writer = new PrintWriter(new File("output.txt"))
+writer.write("Hello from Scala file!")
+writer.close()
+
+// 读取文件
+val content = Source.fromFile("output.txt").mkString
+println(content)</code></pre>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>
